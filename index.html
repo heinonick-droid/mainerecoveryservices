@@ -1,260 +1,420 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css"
-          integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ"
-          crossorigin="anonymous">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
-          integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-    <link rel="stylesheet" href="index.css">
-    <title>Maine Recovery Services</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maine Recovery Services | Revenue cycle support for health care providers</title>
+<meta name="description" content="Maine Recovery Services helps hospitals and practices with on-site biller training, interim revenue cycle staffing, self pay, credentialing, and AR cleanup.">
+<link rel="icon" href="images/Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #821F25;
+  --brand-strong: #6A161B;
+  --rose: #F4E1E2;
+  --ink: #1D2329;
+  --muted: #59626B;
+  --bg: #F7F8F8;
+  --fog: #E9EDEF;
+  --surface: #FFFFFF;
+  --line: #D3D9DD;
+  --on-brand: #FFFFFF;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #E3868B;
+    --brand-strong: #F0A6AA;
+    --rose: #3A2427;
+    --ink: #E7EAEC;
+    --muted: #A3ACB4;
+    --bg: #171B1F;
+    --fog: #1F252A;
+    --surface: #242B31;
+    --line: #36404A;
+    --on-brand: #1B0E0F;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  font-family: "Libre Franklin", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--brand); text-underline-offset: 0.2em; }
+a:hover { color: var(--brand-strong); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: min(1160px, 100% - 3rem); margin-inline: auto; }
+.prose { max-width: 66ch; }
+
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); font-weight: 800; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4.25rem; }
+.brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+.brand img { width: 30px; height: auto; }
+.brand:hover { color: var(--ink); }
+.site-nav { margin-left: auto; display: flex; align-items: center; gap: 1.6rem; }
+.site-nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.97rem; }
+.site-nav a:hover { color: var(--brand); }
+.site-nav .call { color: var(--brand); font-weight: 700; }
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: 0.85rem 1.35rem; border-radius: 6px;
+  font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid var(--brand);
+  font-family: inherit; cursor: pointer; transition: background-color .15s, color .15s;
+}
+.btn-primary { background: var(--brand); color: var(--on-brand); }
+.btn-primary:hover { background: var(--brand-strong); border-color: var(--brand-strong); color: var(--on-brand); }
+.btn-ghost { background: transparent; color: var(--brand); }
+.btn-ghost:hover { background: var(--rose); color: var(--brand); }
+
+/* Hero */
+.hero { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(3rem, 7vw, 5.5rem); }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.hero-lede { font-size: 1.25rem; color: var(--muted); max-width: 34ch; margin: 1.4rem 0 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* The signature element: the payers and systems MERS already works in */
+.roster { border-left: 4px solid var(--brand); padding: 0.25rem 0 0.25rem clamp(1.25rem, 3vw, 2.25rem); }
+.roster-caption { font-size: 0.95rem; color: var(--muted); margin-bottom: 1rem; }
+.roster ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.15rem 1.1rem; align-items: baseline; }
+.roster li { font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--ink); }
+.roster .xl { font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+.roster .lg { font-size: clamp(1.4rem, 2.6vw, 1.95rem); }
+.roster .md { font-size: clamp(1.1rem, 1.9vw, 1.4rem); font-weight: 700; color: var(--muted); }
+.roster .brand-ink { color: var(--brand); }
+@media (prefers-reduced-motion: no-preference) {
+  .roster li { opacity: 0; transform: translateY(6px); animation: settle .5s ease-out forwards; animation-delay: calc(var(--i) * 45ms + 150ms); }
+  @keyframes settle { to { opacity: 1; transform: none; } }
+}
+
+/* About */
+.about { background: var(--fog); padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.about .wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 5rem); }
+.about-points { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; }
+.about-points li { padding-left: 1rem; border-left: 2px solid var(--line); }
+.about-points strong { display: block; }
+.about-points span { color: var(--muted); font-size: 0.98rem; }
+
+/* Services */
+.services { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.services-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
+.services-head p { color: var(--muted); max-width: 44ch; margin: 0; }
+.service { border-top: 1px solid var(--line); }
+.service:last-child { border-bottom: 1px solid var(--line); }
+.service summary {
+  list-style: none; cursor: pointer;
+  display: grid; grid-template-columns: minmax(14rem, 1fr) 1.4fr auto; gap: 1.5rem; align-items: baseline;
+  padding: 1.5rem 0.25rem;
+}
+.service summary::-webkit-details-marker { display: none; }
+.service summary h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 800; letter-spacing: -0.015em; }
+.service summary p { margin: 0; color: var(--muted); }
+.service summary .toggle { width: 1.6rem; height: 1.6rem; position: relative; align-self: center; }
+.service summary .toggle::before, .service summary .toggle::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: var(--brand);
+  transform: translate(-50%, -50%); transition: transform .2s ease;
+}
+.service summary .toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+.service[open] summary .toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.service summary:hover h3 { color: var(--brand); }
+.service-body { padding: 0 0.25rem 2.25rem; display: grid; grid-template-columns: minmax(14rem, 1fr) 1.4fr auto; gap: 1.5rem; }
+.service-body > div { grid-column: 2 / 3; }
+.service-body h4 { font-size: 1rem; margin: 1.6rem 0 0.6rem; color: var(--brand); }
+.service-body ul { margin: 0; padding-left: 1.1rem; }
+.service-body li { margin-bottom: 0.3rem; }
+.chips { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips li { margin: 0; padding: 0.25rem 0.65rem; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; font-size: 0.93rem; }
+.groups { display: grid; gap: 1.25rem; }
+.groups strong { display: block; font-size: 0.95rem; margin-bottom: 0.45rem; }
+
+/* Contact */
+.contact { background: var(--brand); color: var(--on-brand); padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.contact a { color: var(--on-brand); }
+.contact .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.contact-lede { font-size: 1.15rem; opacity: 0.9; margin: 1rem 0 2rem; max-width: 36ch; }
+.phone { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; text-decoration: none; display: inline-block; }
+.contact-details { margin-top: 1.75rem; display: grid; gap: 1rem; font-size: 1rem; }
+.contact-details dt { opacity: 0.75; font-size: 0.9rem; }
+.contact-details dd { margin: 0; }
+.map { border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3; width: 100%; background: rgba(255,255,255,.1); }
+.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+
+footer { padding: 2rem 0; font-size: 0.92rem; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero .wrap, .about .wrap, .contact .wrap { grid-template-columns: 1fr; }
+  .service summary { grid-template-columns: 1fr auto; }
+  .service summary p { grid-column: 1 / 2; }
+  .service summary .toggle { grid-row: 1; grid-column: 2; }
+  .service-body { grid-template-columns: 1fr; }
+  .service-body > div { grid-column: 1; }
+}
+@media (max-width: 640px) {
+  .site-nav a:not(.call) { display: none; }
+  .brand span { font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand text-burgundy" href="#">
-        <img src="images/Logo.png" width="75" class="logo d-inline-block align-center" alt="Maine Recovery Services">
-        <span class="brand text-burgundy">Maine Recovery Services</span>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Maine Recovery Services home">
+      <img src="images/Logo.png" alt="" width="30" height="42">
+      <span>Maine Recovery Services</span>
     </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav">
-            <li class="nav-item active">
-                <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#about">About Us</a>
-            </li>
-            <li class="nav-item dropdown">
-                <a
-                        class="nav-link dropdown-toggle"
-                        data-toggle="dropdown"
-                        href="#"
-                        aria-haspopup="true"
-                        aria-expanded="false"
-                        id="navbarDropdown">Services</a>
-                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <a class="dropdown-item" href="services.html?service=billerTrainer#billerTrainerHeader">
-                        On Site Biller Training
-                    </a>
-                    <a class="dropdown-item" href="services.html?service=interimStaffing#interimStaffingHeader">Interim Staffing</a>
-                    <a class="dropdown-item" href="services.html?service=selfPay#selfPayHeader">Self Pay</a>
-                    <a class="dropdown-item" href="services.html?service=external#externalHeader">External Business Office Services</a>
-                    <a class="dropdown-item" href="services.html?service=credentialing#credentialingHeader">Credentialing</a>
-                    <a class="dropdown-item" href="services.html?service=otherServices#otherServicesHeader">Other Services</a>
-                </div>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#contact">Contact Us</a>
-            </li>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a class="call" href="tel:+12072396613">207-239-6613</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Revenue cycle help for Maine health care providers.</h1>
+        <p class="hero-lede">Hands-on biller training, interim staff, credentialing, and AR cleanup from a locally owned team that knows rural hospitals.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Talk with us</a>
+          <a class="btn btn-ghost" href="#services">See our services</a>
+        </div>
+      </div>
+
+      <div class="roster">
+        <p class="roster-caption">Payers and systems we already train billers on</p>
+        <ul>
+          <li class="xl brand-ink" style="--i:0">Medicare</li>
+          <li class="lg" style="--i:1">Medicaid</li>
+          <li class="xl" style="--i:2">Meditech</li>
+          <li class="md" style="--i:3">Tricare</li>
+          <li class="lg brand-ink" style="--i:4">Epic</li>
+          <li class="md" style="--i:5">VA Choice</li>
+          <li class="lg" style="--i:6">Cerner</li>
+          <li class="md" style="--i:7">Champ VA</li>
+          <li class="xl" style="--i:8">Harvard Pilgrim</li>
+          <li class="md" style="--i:9">CPSI</li>
+          <li class="lg brand-ink" style="--i:10">Aetna</li>
+          <li class="md" style="--i:11">ClaimTrak</li>
+          <li class="lg" style="--i:12">Cigna</li>
+          <li class="md" style="--i:13">eCW</li>
+          <li class="md" style="--i:14">USFHP</li>
+          <li class="lg" style="--i:15">Experian</li>
+          <li class="md" style="--i:16">Quadex</li>
+          <li class="md" style="--i:17">FISS</li>
+          <li class="lg brand-ink" style="--i:18">Medicare Advantage</li>
         </ul>
+      </div>
     </div>
-</nav>
+  </section>
 
-<div class="jumbotron jumbotron-fluid summary">
-    <div class="container text-salmon">
-        <h1 class="display-4 font-weight-bold"><i class="fas fa-stethoscope"></i> What we do</h1>
-        <p class="lead font-weight-bold">MERS is a privately owned, Maine corporation that specializes in assisting
-            health care professionals in attaining
-            the highest degree of customer service possible.</p>
-        <a href="#about" class="btn btn-lg btn-info" role="button">Find Out More</a>
-        <a href="#contact" class="btn btn-lg btn-warning" role="button">Contact Us</a>
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <h2>We work inside your office, not around it.</h2>
+        <ul class="about-points">
+          <li><strong>Results you can measure</strong><span>We set goals with your team and track real, quantifiable outcomes.</span></li>
+          <li><strong>Your priorities first</strong><span>You know where your needs are. We start there.</span></li>
+          <li><strong>Local and personal</strong><span>A privately owned Maine company. Rates are negotiated with each provider.</span></li>
+        </ul>
+      </div>
+      <div class="prose">
+        <p>Maine Recovery Services, Inc. helps health care professionals deliver the highest degree of customer service possible. We do it by working closely with your staff and focusing on the needs of providers facing the difficulties of delivering care in a constantly changing environment. We know the complexity of delivering cost-effective care without compromising quality or service to the patient.</p>
+        <p>We work within your existing office structure to define goals and reach solutions that are measurable and real. Our approach begins with the view that you are best at knowing where your needs are, and we work to meet them until your priorities and ours are the same.</p>
+        <p>We build our reputation one client at a time, and we're here for the special projects and daily challenges that never seem to let up. Together, we can help your facility get past the financial obstacles in this tough, exciting industry.</p>
+      </div>
     </div>
-</div>
+  </section>
 
-<div id="about" class="container-fluid text-burgundy">
-    <section class="p-5 my-5">
-        <div class="row">
-            <div class="col-lg-6">
-                <h2>About Us</h2>
-            </div>
-        </div>
-        <div class="row" id="heart">
-            <div class="col-lg-6">
-                <p class="lead font-weight-normal">
-                    Maine Recovery Services, Inc. specializes in assisting health care professionals in attaining
-                    the highest degree of customer service possible. We accomplish excellence in service by
-                    working closely with your staff, and by focusing on the needs of providers who are facing the
-                    difficulties of delivering health care in today's constantly changing environment. At Maine
-                    Recovery Services, Inc., we know the complexities facing all providers in delivering the most
-                    cost effective care without compromising quality and service to the patient</p>
-            </div>
-            <div class="col-lg-6">
-                <p class="lead font-weight-normal">
-                    Our clients enjoy pleasant differences from our competitors in the region. First and foremost,
-                    we are a result-oriented company. Together we work within the existing internal office structure
-                    to define goals and to obtain measurable solutions that are quantifiable and real. Our approach
-                    begins with the attitude that our clients are best at determining where their specific needs are.
-                    We strive to accommodate those needs until our clients' priorities and our priorities are one
-                    and the same. You can be assured that we give professional personalized service to all of our
-                    customers. Our rates are competitive and negotiated with each provider. Maine Recovery Services,
-                    Inc. is committed to building our reputation for excellence one customer at a time. Maine Recovery
-                    Services, Inc. will be there to help you with the special projects and daily challenges that never
-                    seem to diminish. We hope you will give us the opportunity to serve you in the future by leading our
-                    expertise and assistance to your health care business concerns. We are confident that together
-                    we can help your facility overcome financial obstacles in this tough exciting industry.
-                </p>
-            </div>
-        </div>
-    </section>
-</div>
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="services-head">
+        <h2>Services</h2>
+        <p>Open any service to see exactly what we cover.</p>
+      </div>
 
-<div class="container-fluid">
+      <details class="service" id="billerTrainer">
+        <summary>
+          <h3>On-site biller training</h3>
+          <p>Certified staff who train your billers on the job, in the systems they already use.</p>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="service-body"><div>
+          <p>Our training happens inside the biller's daily work, so no one has to leave their desk for a class. Because they learn hands-on and apply it right away, they understand and retain the material, and gain the confidence to move forward in their roles.</p>
+          <h4>What we train on</h4>
+          <div class="groups">
+            <div><strong>Government payers</strong>
+              <ul class="chips"><li>Medicare</li><li>Medicaid</li><li>Out-of-state Medicaid</li><li>Tricare</li><li>VA</li><li>VA Choice</li><li>Indian Health</li><li>USFHP</li><li>Champ VA</li></ul></div>
+            <div><strong>Commercial payers</strong>
+              <ul class="chips"><li>BX</li><li>Aetna</li><li>Cigna</li><li>Harvard Pilgrim</li><li>Medicare Advantage</li><li>Many other commercial plans</li></ul></div>
+            <div><strong>Billing systems</strong>
+              <ul class="chips"><li>Meditech</li><li>Epic</li><li>Cerner</li><li>CPSI</li><li>ClaimTrak</li><li>LSS</li><li>Sequel</li><li>eCW</li><li>Nterprise</li><li>Siemens Gold</li><li>HMS</li><li>Meridian</li></ul></div>
+            <div><strong>Scrubber systems</strong>
+              <ul class="chips"><li>Epremis</li><li>Emdeon</li><li>Experian</li><li>Rycan</li><li>SSI</li><li>Quadex</li><li>nThrive</li></ul></div>
+            <div><strong>Provider types</strong>
+              <ul class="chips"><li>Skilled nursing</li><li>Long-term care</li><li>Swing bed</li><li>RHC</li><li>CAH</li><li>Contract billing</li></ul></div>
+          </div>
+          <h4>Also included</h4>
+          <ul>
+            <li>Payer websites such as FISS, so staff know their options and can simplify their work.</li>
+            <li>Utilization.</li>
+            <li>Processes and procedures built for your organization. "Industry standard" often doesn't fit smaller, rural facilities where staff wear more hats. We account for that when helping you put policies in place as part of a good compliance plan.</li>
+            <li>Excel pivot tables and PowerPoint for staff who present.</li>
+          </ul>
+        </div></div>
+      </details>
 
-</div>
+      <details class="service" id="interimStaffing">
+        <summary>
+          <h3>Interim staffing</h3>
+          <p>Experienced revenue cycle staff, from director to biller, when you have a gap to fill.</p>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="service-body"><div>
+          <p>We can support every part of your revenue cycle, from intake and authorizations to medical records documentation and cash collections, and can act as your billing and collections department. Our services include revenue cycle assessments, process redesign, interim management and staffing, training, and accounts receivable services.</p>
+          <h4>Interim positions</h4>
+          <ul class="chips"><li>Revenue cycle director</li><li>PFS manager</li><li>Patient access</li><li>Coders</li><li>System support</li><li>Certified Professional Compliance Officer (CPCO)</li></ul>
+          <h4>Billers for</h4>
+          <ul class="chips"><li>Acute facility</li><li>CAH</li><li>SNF</li><li>Swing</li><li>RHC</li><li>LTC</li><li>Provider</li><li>Provider-based</li></ul>
+        </div></div>
+      </details>
 
-<div id="services" class="container-fluid bg-light text-burgundy">
-    <section class="p-5 my-5">
-        <div class="row">
-            <h2>Services we provide</h2>
-        </div>
+      <details class="service" id="selfPay">
+        <summary>
+          <h3>Self pay</h3>
+          <p>Help with self pay receivables that keeps the patient experience front and center.</p>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="service-body"><div>
+          <p>We help with your self pay receivables while working to give patients the best possible experience.</p>
+          <h4>We stay current on</h4>
+          <ul>
+            <li>New compliance regulations</li>
+            <li>Ethics</li>
+            <li>Patient financial communications</li>
+            <li>Price transparency and patient estimates</li>
+            <li>Financial assistance and the 501(r) regulation</li>
+            <li>Finding prescription coverage</li>
+          </ul>
+        </div></div>
+      </details>
 
-        <div class="row">
-            <div class="col-sm-3">
-                <div class="card">
-                    <div class="card-icon invoice"></div>
-                    <div class="card-body">
-                        <h5 class="card-title">On Site Biller Training</h5>
-                        <p class="card-text">
-                            We provide certified staff to assist your billers in navigating around
-                            the challenges of health care reimbursement.
-                        </p>
-                        <a href="services.html?service=billerTrainer#billerTrainerHeader" class="btn btn-info">Learn more</a>
-                    </div>
-                </div>
-            </div>
+      <details class="service" id="external">
+        <summary>
+          <h3>External business office</h3>
+          <p>Advice on whether to keep billing in-house or outsource it, and support either way.</p>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="service-body"><div>
+          <p>A common question for physicians and facilities is whether to outsource medical billing to a third party. The answer depends on cost and on qualitative factors, and the differences should be weighed carefully against your organization's needs.</p>
+          <p>A third-party billing partner brings expertise and an industry network. Our relationships across the industry let us help move your organization forward.</p>
+        </div></div>
+      </details>
 
-            <div class="col-sm-3">
-                <div class="card">
-                    <div class="card-icon staff"></div>
-                    <div class="card-body">
-                        <h5 class="card-title">Interim Staffing</h5>
-                        <p class="card-text">
-                            We are prepared to assist your organization with every aspect of the revenue cycle
-                            from intake to authorizations, medical records documentation to cash collections
-                            greatly as an agency's billing and collections department.
-                        </p>
-                        <a href="services.html?service=interimStaffing#interimStaffingHeader" class="btn btn-info">Learn more</a>
-                    </div>
-                </div>
-            </div>
+      <details class="service" id="credentialing">
+        <summary>
+          <h3>Provider enrollment and credentialing</h3>
+          <p>We handle the paperwork and payer follow-up, at a low cost.</p>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="service-body"><div>
+          <p>Skip the paperwork and the back-and-forth with insurance companies. We guide you through provider enrollment and medical credentialing for hospitals, practices, and individual providers.</p>
+          <h4>Who we work with</h4>
+          <ul class="chips"><li>Physicians</li><li>PAs and NPs</li><li>PT, OT, and SLP</li><li>Podiatrists (DPM)</li><li>Chiropractors (DC)</li><li>Ambulatory surgery centers</li><li>Urgent care facilities</li></ul>
+        </div></div>
+      </details>
 
-            <div class="col-sm-3">
-                <div class="card">
-                    <div class="card-icon pay"></div>
-                    <div class="card-body">
-                        <h5 class="card-title">Self Pay</h5>
-                        <p class="card-text">
-                            We provide assistance with your self pay receivables by striving to provide the​ best
-                            patient experience and satisfaction.
-                        </p>
-                        <a href="services.html?service=selfPay#selfPayHeader" class="btn btn-info">Learn more</a>
-                    </div>
-                </div>
-            </div>
+      <details class="service" id="otherServices">
+        <summary>
+          <h3>Advisory and projects</h3>
+          <p>Compliance, AR assessments, system reviews, and cleanup projects.</p>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="service-body"><div>
+          <h4>Advisory services</h4>
+          <ul>
+            <li>Compliance</li>
+            <li>AR overview assessment</li>
+            <li>System review</li>
+            <li>Creating processes and procedures</li>
+            <li>Contract reimbursement review</li>
+          </ul>
+          <h4>Projects</h4>
+          <ul class="chips"><li>AR cleanup</li><li>Credit balance reviews</li><li>Abandoned property</li><li>Legacy account cleanup</li></ul>
+        </div></div>
+      </details>
+    </div>
+  </section>
 
-            <div class="col-sm-3">
-                <div class="card">
-                    <div class="card-icon help"></div>
-                    <div class="card-body">
-                        <h5 class="card-title">External Services</h5>
-                        <p class="card-text">
-                            With out external business office services, we can help you determine whether or not
-                            to outsource your medical billing to a third-party billing service.
-                        </p>
-                        <a href="services.html?service=external#externalHeader" class="btn btn-info">Learn more</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Let's talk about your revenue cycle.</h2>
+        <p class="contact-lede">Call us to talk through what your team needs.</p>
+        <a class="phone" href="tel:+12072396613">207-239-6613</a>
+        <dl class="contact-details">
+          <div><dt>Address</dt><dd>Maine Recovery Services, Inc.<br>37 Douglas Rd.<br>Limington, ME 04049</dd></div>
+        </dl>
+      </div>
 
-<div id="contact" class="container-fluid text-burgundy">
-    <section class="p-5 my-5">
-        <div class="row">
-            <div class="col-lg-12">
-                <h2>Get in touch with us</h2>
-            </div>
-        </div>
-        <div class="row justify-content-left">
-            <div class="col-lg-5 location">
-                <h3>&nbsp;</h3>
-                <div>
-                    <div class="icon">
-                        <i class="fas fa-map-pin"></i>
-                    </div>
-                    <div class="text">
-                        <p class="lead address">
-                            <strong>Maine Recovery Services, Inc.</strong><br/> 37 Douglas Rd. <br/> Limington, ME 04049
-                            <br/>
-                        </p>
-                    </div>
-                </div>
+      <div class="map">
+        <iframe title="Map of 37 Douglas Rd, Limington, Maine" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.9695709607363!2d-70.7622719489579!3d43.77349047901486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cb2e5718420e341%3A0xbc2b37d3e5e0fb5b!2s37+Douglas+Rd%2C+Limington%2C+ME+04049!5e0!3m2!1sen!2sus!4v1534958130563"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
 
-                <div>
-                    <div class="icon">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <div class="text">
-                        <p class="lead address">
-                            207-239-6613
-                        </p>
-                    </div>
-                </div>
-
-                <div>
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.9695709607363!2d-70.7622719489579!3d43.77349047901486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cb2e5718420e341%3A0xbc2b37d3e5e0fb5b!2s37+Douglas+Rd%2C+Limington%2C+ME+04049!5e0!3m2!1sen!2sus!4v1534958130563"
-                            width="400" height="300" frameborder="0" style="border:0" allowfullscreen></iframe>
-                </div>
-            </div>
-            <div class="col-lg-1"></div>
-            <div class="col-lg-5">
-                <div style="height:50px"></div>
-
-                <div class="text-center">
-                    <h3>Have questions?</h3>
-                    <form>
-                        <div class="form-group row">
-                            <label for="name">Name</label>
-                            <input type="text" class="form-control" id="name"/>
-                        </div>
-                        <div class="form-group row">
-                            <label for="email">Email</label>
-                            <input type="text" class="form-control" id="email"/>
-                        </div>
-                        <div class="form-group row">
-                            <label for="message">Message</label>
-                            <textarea class="form-control" id="message" rows="3"></textarea>
-                        </div>
-                        <div class="form-group row">
-                            <button class="btn btn-warning btn-block" type="submit">
-                                Submit Question
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-</div>
-<footer class="footer bg-light">
-              <span class="text">&copy; Copyright 2018
-                <a href="http://mainerecoveryservices.com/">Maine Recovery Services</a>
-              </span>
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Maine Recovery Services, Inc.</span>
+    <span>37 Douglas Rd., Limington, ME 04049</span>
+  </div>
 </footer>
-<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-        crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
-        integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
-        crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
-        integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
-        crossorigin="anonymous"></script>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Open a service when linked directly, e.g. index.html#selfPay
+  function openFromHash() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+</script>
 </body>
 </html>
